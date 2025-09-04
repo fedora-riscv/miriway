@@ -10,6 +10,7 @@ Source1:        anaconda-initial-setup-run-gui-backend
 
 # Backports from upstream
 
+BuildRequires:  boost-devel
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  git-core
