@@ -1,6 +1,6 @@
 Name:           miriway
 Version:        25.12
-Release:        2%{?dist}
+Release:        2.rv64%{?dist}
 Summary:        Simple Wayland compositor built on Mir
 
 License:        GPL-3.0-only
@@ -76,6 +76,12 @@ compositor.
 # Drop -Werror
 sed -e "s/-Werror//g" -i CMakeLists.txt
 
+%ifarch riscv64
+# On riscv64, the <mutex> header must be included explicitly,
+# as it is no longer pulled in indirectly.
+find . -type f -name miriway_child_control.cpp \
+         -exec sed -i '/#include <sys\/wait.h>/a #include <mutex>' {} \;
+%endif
 
 %build
 # Deal with some goofiness around sysconfdir
@@ -125,6 +131,9 @@ install -pm 0755 %{S:1} %{buildroot}%{_libexecdir}/initial-setup/run-gui-backend
 
 
 %changelog
+* Fri May 22 2026 Liu Yang <yang.liu.sn@gmail.com> - 25.12-2.rv64
+- <mutex> should be explicitly included for the riscv64 architecture.
+
 * Mon Dec 15 2025 Joshua Strobl <joshua@buddiesofbudgie.org> - 25.12-2
 - Add missing sddm requires on sddm miriway sub-package
 
